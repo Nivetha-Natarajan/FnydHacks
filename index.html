@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModernMart — Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">ModernMart</h1>
+          <p class="brand-tagline">Curated essentials &amp; instant checkout (INR &#8377;)</p>
+        </div>
+      </div>
+
+      <a href="#cart-panel" class="header-cart-pill" id="header-cart-pill" data-testid="header-cart-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="header-cart-summary">Cart: 0 items &bull; &#8377;0.00</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section
+      id="order-confirmation"
+      class="card alert-success confirmation-banner"
+      aria-live="polite"
+      data-testid="order-confirmation"
+      hidden
+    ></section>
+
+    <div class="workspace-grid">
+      <section class="card catalog-card" aria-labelledby="products-heading">
+        <div class="card-header">
+          <h2 id="products-heading">Featured Products</h2>
+          <span class="card-meta" id="product-count-meta">6 items available</span>
+        </div>
+        <ul id="product-list" class="product-grid"></ul>
+      </section>
+
+      <aside class="right-rail" id="cart-panel" aria-label="Cart and Checkout">
+        <section class="card cart-card" aria-labelledby="cart-heading">
+          <div class="card-header">
+            <h2 id="cart-heading">Your Cart</h2>
+            <span id="cart-count-badge" class="pill-count" data-testid="cart-count-badge">0 items</span>
+          </div>
+
+          <div id="empty-cart-message" class="empty-cart" data-testid="empty-cart-message">
+            <p>Your cart is empty.</p>
+            <span>Add products from ModernMart to see live totals.</span>
+          </div>
+
+          <ul id="cart-list" class="cart-list" data-testid="cart-list" hidden></ul>
+
+          <div class="summary-box">
+            <div class="summary-subrow">
+              <span>Taxes &amp; Shipping</span>
+              <span>Included</span>
+            </div>
+            <div class="total-row">
+              <span>Order Total</span>
+              <strong id="order-total" data-testid="order-total">&#8377;0.00</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card checkout-card" aria-labelledby="checkout-heading">
+          <div class="card-header">
+            <h2 id="checkout-heading">Customer Details</h2>
+            <span class="card-meta">Required</span>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <div class="field">
+              <label for="customer-name">
+                Full Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="customer-name"
+                name="customerName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="e.g. Aarav Sharma"
+                data-testid="customer-name-input"
+              >
+            </div>
+
+            <div
+              id="validation-error"
+              class="alert alert-error"
+              role="alert"
+              aria-live="assertive"
+              data-testid="validation-error"
+              hidden
+            ></div>
+
+            <div class="form-actions">
+              <button
+                id="place-order-btn"
+                type="submit"
+                class="btn btn-primary btn-lg btn-block"
+                data-testid="place-order-btn"
+              >
+                Place Order
+              </button>
+            </div>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

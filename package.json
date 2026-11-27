@@ -1,0 +1,15 @@
+{
+  "name": "single-page-checkout",
+  "version": "1.0.0",
+  "description": "Single-page online store checkout with Playwright browser checks",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
